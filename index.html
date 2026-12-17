@@ -1,0 +1,1240 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爆炸地震學｜梁文宗老師演講紀錄與心得</title>
+<meta name="description" content="2026-11-18 地球物理通論專題演講：中研院地科所梁文宗老師「爆炸地震學——近地表爆炸事件之地面最大速度（PGV）衰減關係研究」的演講內容紀錄、互動試算與學習心得。">
+<style>
+:root{
+  --ink:#1c1917;
+  --ink2:#292524;
+  --muted:#6b6560;
+  --paper:#faf7f2;
+  --paper2:#f3ede4;
+  --card:#ffffff;
+  --amber:#e8590c;
+  --amber2:#f59e0b;
+  --amber3:#fde68a;
+  --deep:#0c0a09;
+  --teal:#0f766e;
+  --blue:#1d4ed8;
+  --line:#e7e0d6;
+  --radius:20px;
+  --shadow:0 10px 30px rgba(28,25,23,.08);
+  --shadow-lg:0 22px 50px rgba(28,25,23,.14);
+  --mono:"Cascadia Code","Consolas","SFMono-Regular",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(900px 420px at 100% 0%, #fff1db 0%, transparent 55%),
+    radial-gradient(800px 400px at 0% 30%, #e9f5f3 0%, transparent 50%),
+    var(--paper);
+  line-height:1.85;
+  font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{scroll-margin-top:78px}
+h1,h2,h3,h4{line-height:1.35}
+p{margin:0 0 1em}
+a{color:var(--amber);text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* progress bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--amber2),var(--amber));box-shadow:0 0 12px rgba(245,158,11,.7)}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(900px 500px at 12% 110%, rgba(232,89,12,.55) 0%, transparent 60%),
+    radial-gradient(800px 480px at 92% -10%, rgba(15,118,110,.5) 0%, transparent 55%),
+    linear-gradient(160deg,#0c0a09 0%,#1c1917 55%,#231a14 100%);
+  padding:74px 0 54px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 80%);
+}
+.hero-wave{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:210px;opacity:.75;pointer-events:none}
+.hero-wave path{fill:none;stroke:url(#waveGrad);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:2200;stroke-dashoffset:2200;animation:draw 4.5s ease-out .3s forwards}
+.hero-wave path.w2{stroke-width:1.2;opacity:.45;animation-delay:.9s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero-inner{position:relative;z-index:2}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber3);border:1px solid rgba(253,230,138,.35);background:rgba(253,230,138,.08);padding:5px 14px;border-radius:999px;margin-bottom:22px}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber2);box-shadow:0 0 10px var(--amber2);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{
+  font-size:clamp(44px,8vw,88px);margin:0 0 8px;letter-spacing:.06em;font-weight:800;
+  background:linear-gradient(100deg,#fff 15%,#fde68a 55%,#fb923c 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 24px rgba(245,158,11,.25));
+}
+.hero .subtitle{font-size:clamp(18px,2.5vw,25px);font-weight:600;margin:0 0 6px;color:#fff7ed}
+.hero .subtitle2{font-size:clamp(14px,1.8vw,17px);color:#d6cfc6;margin:0 0 26px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.hero .meta span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:5px 14px;border-radius:999px;font-size:14px;backdrop-filter:blur(6px)}
+.speaker-card{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);padding:14px 18px;border-radius:18px;max-width:660px;backdrop-filter:blur(8px)}
+.speaker-card .avatar{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:22px;color:#1c1917;background:linear-gradient(135deg,var(--amber2),#fb923c)}
+.speaker-card strong{display:block;font-size:15.5px;line-height:1.4}
+.speaker-card span{display:block;font-size:13px;color:#d6cfc6;line-height:1.5}
+.speaker-card .sep{width:1px;height:34px;background:rgba(255,255,255,.2)}
+
+/* ============ NAV ============ */
+.topnav{position:sticky;top:0;z-index:100;background:rgba(250,247,242,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(28,25,23,.05)}
+.topnav .wrap{display:flex;align-items:center;gap:4px;padding-top:9px;padding-bottom:9px;overflow-x:auto;scrollbar-width:none}
+.topnav .wrap::-webkit-scrollbar{display:none}
+.topnav .brand{font-weight:800;font-size:14px;margin-right:10px;white-space:nowrap;color:var(--ink)}
+.topnav .brand i{font-style:normal;color:var(--amber)}
+.topnav a.nl{padding:6px 12px;border-radius:999px;font-size:14px;color:var(--ink2);text-decoration:none;white-space:nowrap;transition:.2s}
+.topnav a.nl:hover{background:#fef3e2;color:var(--amber)}
+.topnav a.nl.active{background:var(--ink);color:#fff}
+
+/* ============ GENERIC ============ */
+.sec{padding:72px 0 12px}
+.sec-head{margin-bottom:30px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.2em;color:var(--amber);text-transform:uppercase;margin-bottom:6px}
+.sec-head h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px;font-weight:800;letter-spacing:.02em}
+.sec-head p{color:var(--muted);max-width:760px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ SUMMARY ============ */
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.sum-card{position:relative;padding:24px 22px 20px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.sum-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.sum-card .num{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--amber);letter-spacing:.1em}
+.sum-card h3{font-size:18px;margin:8px 0 8px}
+.sum-card p{font-size:14.5px;color:var(--muted);margin:0;line-height:1.75}
+.sum-card::after{content:"";position:absolute;right:-32px;top:-32px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.18),transparent 70%)}
+.big-stat{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.stat{flex:1 1 180px;background:linear-gradient(135deg,#1c1917,#2c2118);color:#fff;border-radius:18px;padding:18px 22px;position:relative;overflow:hidden}
+.stat b{display:block;font-size:30px;font-family:var(--mono);color:var(--amber3);line-height:1.2}
+.stat span{font-size:13px;color:#d6cfc6}
+.stat small{display:block;font-size:11.5px;color:#a8a29e;margin-top:4px}
+
+/* ============ LECTURE NOTES ============ */
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.chapter-nav a{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:14px;text-decoration:none;transition:.2s;box-shadow:0 2px 8px rgba(28,25,23,.04)}
+.chapter-nav a b{font-family:var(--mono);color:var(--amber);font-size:12.5px}
+.chapter-nav a:hover{border-color:var(--amber2);background:#fff8ee;transform:translateY(-1px)}
+
+.chapter{background:#fff;border:1px solid var(--line);border-radius:26px;padding:34px 34px 30px;margin-bottom:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.chapter::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--amber2),var(--amber))}
+.chapter-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px}
+.chapter-no{flex:0 0 auto;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:18px;color:#fff;background:linear-gradient(135deg,#1c1917,#44403c);box-shadow:0 6px 16px rgba(28,25,23,.25)}
+.chapter-head h3{font-size:clamp(21px,3vw,27px);margin:0 0 4px;font-weight:800}
+.chapter-head .en{font-size:13px;color:var(--muted);letter-spacing:.06em}
+.chapter h4{font-size:18px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+.chapter h4::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--amber);transform:rotate(45deg);flex:0 0 auto}
+.chapter p{font-size:15.5px;color:#3b3733}
+.chapter ul{margin:0 0 1em;padding-left:1.25em}
+.chapter li{font-size:15.5px;color:#3b3733;margin-bottom:.35em}
+.quote{border-left:4px solid var(--amber2);background:linear-gradient(90deg,#fff8ec,#fffdf9);padding:18px 22px;border-radius:0 16px 16px 0;margin:6px 0 20px;font-size:16.5px;color:var(--ink)}
+.quote b{color:var(--amber)}
+.note{font-size:13px !important;color:var(--muted) !important;background:#faf8f5;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin-top:14px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fff3e0;color:#b45309;border:1px solid #fde1b5;margin:2px 4px 2px 0;vertical-align:middle}
+.tag.teal{background:#e7f6f3;color:#0f766e;border-color:#bfe8e1}
+.tag.dark{background:#ece9e5;color:#292524;border-color:#dbd5cc}
+
+.source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 8px}
+.source-chip{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink2)}
+.source-chip .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font-size:17px;flex:0 0 auto}
+.source-chip small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);line-height:1.3}
+
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:8px}
+.case{padding:16px 18px;border-radius:16px;background:linear-gradient(160deg,#fff,#fbf8f3);border:1px solid var(--line)}
+.case .yr{font-family:var(--mono);font-weight:800;font-size:13px;color:var(--amber)}
+.case h5{margin:3px 0 4px;font-size:15.5px;line-height:1.5}
+.case p{font-size:13.5px !important;color:var(--muted) !important;margin:0}
+
+/* bar chart CTBTO */
+.chart-box{background:linear-gradient(160deg,#fffdf9,#f7f3ec);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:14px 0 8px}
+.chart-title{font-weight:700;font-size:15px;margin-bottom:14px}
+.bar-row{display:grid;grid-template-columns:96px 1fr 52px;align-items:center;gap:10px;margin-bottom:7px;font-size:13.5px}
+.bar-row .lbl{font-weight:600;color:var(--ink2);text-align:right}
+.bar-track{height:16px;border-radius:8px;background:#efe9df;overflow:hidden}
+.bar-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#fb923c,#e8590c);width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.bar-fill.dprk{background:linear-gradient(90deg,#2dd4bf,#0f766e)}
+.bar-row .val{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.chart-foot{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* timeline */
+.timeline{position:relative;margin:18px 0 6px;padding-left:6px}
+.tl-item{display:grid;grid-template-columns:120px 26px 1fr;gap:10px;align-items:start;padding-bottom:15px}
+.tl-date{font-family:var(--mono);font-weight:700;font-size:13.5px;color:var(--ink2);text-align:right;padding-top:1px}
+.tl-dot{position:relative;height:100%;min-height:26px}
+.tl-dot::before{content:"";position:absolute;left:50%;top:7px;width:11px;height:11px;border-radius:50%;transform:translateX(-50%);background:var(--amber);box-shadow:0 0 0 4px #fde8cc}
+.tl-dot::after{content:"";position:absolute;left:50%;top:22px;bottom:-15px;width:2px;transform:translateX(-50%);background:var(--line)}
+.tl-item:last-child .tl-dot::after{display:none}
+.tl-body{font-size:14.5px;color:#3b3733}
+.tl-body b{font-family:var(--mono);color:var(--amber);font-size:14.5px}
+
+/* method cards */
+.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.method{padding:16px 17px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(28,25,23,.04)}
+.method .k{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--amber);font-family:var(--mono)}
+.method h5{margin:4px 0 6px;font-size:15.5px}
+.method p{font-size:13.5px !important;color:var(--muted) !important;margin:0;line-height:1.7}
+
+.highlight{background:linear-gradient(135deg,#1c1917,#2b2118);color:#f5f0e8;border-radius:20px;padding:24px 26px;margin:18px 0 8px;position:relative;overflow:hidden}
+.highlight::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.3),transparent 70%)}
+.highlight h4{color:#fff;margin:0 0 10px}
+.highlight h4::before{background:var(--amber2)}
+.highlight p,.highlight li{color:#d6cfc6 !important;font-size:14.5px}
+.highlight b{color:var(--amber3)}
+.hl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0 8px;position:relative;z-index:1}
+.hl-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:10px 13px}
+.hl-stat b{display:block;font-family:var(--mono);font-size:21px;color:var(--amber3);line-height:1.3}
+.hl-stat span{font-size:12px;color:#bfb8ae}
+
+/* two-column layout */
+.two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center;margin:14px 0 6px}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.figure{background:linear-gradient(160deg,#fffdf9,#f7f3ec);border:1px solid var(--line);border-radius:18px;padding:14px 14px 10px}
+.figure svg{display:block;width:100%;height:auto}
+.figcap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+
+/* steps */
+.steps{counter-reset:st;display:grid;gap:10px;margin:12px 0}
+.step{position:relative;padding:13px 16px 13px 56px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:14.5px;color:#3b3733}
+.step::before{counter-increment:st;content:counter(st);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--amber2),var(--amber))}
+.step b{color:var(--ink)}
+
+/* table */
+.table-wrap{overflow-x:auto;margin:12px 0 8px;border-radius:16px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff;min-width:560px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f6f1e9;font-weight:700;font-size:13px;letter-spacing:.03em;color:var(--ink2)}
+tr:last-child td{border-bottom:none}
+td.num,th.num{font-family:var(--mono);text-align:right}
+tbody tr:hover{background:#fffbf4}
+.badge-ml{display:inline-block;font-family:var(--mono);font-weight:700;font-size:12.5px;padding:1px 9px;border-radius:999px;background:#fff3e0;color:#b45309;border:1px solid #fde1b5}
+
+/* formula */
+.formula{background:linear-gradient(135deg,#fffaf2,#fff);border:1px solid #f6dfc0;border-radius:16px;padding:16px 20px;margin:12px 0;font-family:var(--mono);font-size:15px;color:#7c2d12;overflow-x:auto;text-align:center;letter-spacing:.01em}
+.formula small{display:block;font-family:"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;font-size:12.5px;color:var(--muted);margin-top:6px;letter-spacing:0}
+
+/* conclusions */
+.concl{display:grid;gap:10px;margin:8px 0 4px}
+.concl-item{display:flex;gap:14px;padding:14px 16px;border-radius:14px;background:linear-gradient(160deg,#fff,#fbf8f3);border:1px solid var(--line);font-size:15px;color:#3b3733}
+.concl-item .n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--amber3);font-family:var(--mono);font-weight:800;font-size:12.5px;margin-top:2px}
+
+/* ============ CALCULATOR ============ */
+.calc-grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:20px;align-items:start}
+@media(max-width:860px){.calc-grid{grid-template-columns:1fr}}
+.calc-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 24px 20px;box-shadow:var(--shadow)}
+.field{margin-bottom:18px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700;margin-bottom:8px}
+.field label output{font-family:var(--mono);font-size:15px;color:var(--amber);background:#fff3e0;padding:2px 10px;border-radius:8px}
+input[type=range]{width:100%;accent-color:var(--amber);height:6px;cursor:pointer}
+.result-box{background:linear-gradient(135deg,#1c1917,#2c2118);color:#fff;border-radius:18px;padding:18px 20px;margin-top:6px;position:relative;overflow:hidden}
+.result-box::after{content:"";position:absolute;right:-40px;bottom:-60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.28),transparent 70%)}
+.result-box .lab{font-size:12.5px;color:#bfb8ae;letter-spacing:.06em}
+.result-box .big{font-family:var(--mono);font-size:30px;font-weight:800;color:var(--amber3);line-height:1.3;word-break:break-all}
+.result-box .sub{font-size:13px;color:#d6cfc6;margin-top:2px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.presets button{border:1px solid var(--line);background:var(--paper);color:var(--ink2);font-size:12.5px;padding:6px 11px;border-radius:999px;cursor:pointer;font-family:inherit;transition:.2s}
+.presets button:hover{border-color:var(--amber2);background:#fff3e0;color:#b45309}
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 18px 12px;box-shadow:var(--shadow)}
+.chart-card svg{display:block;width:100%;height:auto}
+.calc-note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.7}
+
+/* ============ QUIZ ============ */
+.quiz{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 28px;box-shadow:var(--shadow)}
+.q{border-bottom:1px solid var(--line);padding:18px 0}
+.q:first-child{padding-top:0}
+.q:last-of-type{border-bottom:none}
+.q .qt{font-weight:700;font-size:16px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start}
+.q .qt .qn{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--ink);color:var(--amber3);font-family:var(--mono);font-size:12.5px;margin-top:1px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 13px;font-size:14px;line-height:1.6;cursor:pointer;font-family:inherit;color:var(--ink2);transition:.18s}
+.opt:hover:not(:disabled){border-color:var(--amber2);background:#fff8ee}
+.opt .ol{font-family:var(--mono);font-weight:800;color:var(--amber);flex:0 0 auto}
+.opt.correct{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
+.opt.wrong{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.opt:disabled{cursor:default;opacity:.88}
+.fb{margin-top:9px;font-size:13.5px;padding:9px 13px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.fb.no{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.quiz-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.score{font-family:var(--mono);font-weight:800;font-size:17px;color:var(--ink)}
+.score span{color:var(--amber)}
+.btn{border:none;border-radius:999px;padding:10px 20px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--ink);color:#fff;transition:.2s}
+.btn:hover{background:var(--amber);transform:translateY(-1px)}
+
+/* ============ REFLECTION ============ */
+.reflection{background:linear-gradient(160deg,#fffdf9,#fbf6ee);border:1px solid var(--line);border-radius:26px;padding:40px 44px 34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.reflection::before{content:"“";position:absolute;right:30px;top:-14px;font-size:170px;line-height:1;font-family:Georgia,serif;color:rgba(232,89,12,.1);pointer-events:none}
+.reflection h3{font-size:clamp(22px,3.4vw,30px);margin:0 0 6px;font-weight:800;letter-spacing:.02em}
+.reflection .byline{font-size:13.5px;color:var(--muted);margin-bottom:26px}
+.reflection p{font-size:16.5px;line-height:2.05;color:#332f2b;text-align:justify}
+.reflection p:first-of-type::first-letter{float:left;font-size:58px;line-height:.9;padding:8px 10px 0 0;font-weight:800;color:var(--amber);font-family:Georgia,"PingFang TC","Microsoft JhengHei",serif}
+.reflection .pull{margin:26px 0;padding:18px 24px;border-left:4px solid var(--amber);background:#fff;border-radius:0 16px 16px 0;font-size:18px;font-weight:700;color:var(--ink);line-height:1.8;box-shadow:0 6px 18px rgba(28,25,23,.05)}
+.reflection .sign{margin-top:26px;text-align:right;font-weight:700;color:var(--ink2);font-size:15px}
+.reflection .sign small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
+@media(max-width:640px){.reflection{padding:28px 22px 24px}.reflection p{font-size:15.5px}}
+
+/* ============ REFS / FOOTER ============ */
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.ref{padding:15px 17px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:13.5px;color:#44403c;line-height:1.7}
+.ref b{color:var(--ink);display:block;margin-bottom:2px;font-size:14px}
+footer{margin-top:64px;padding:34px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;line-height:1.9}
+footer b{color:var(--ink2)}
+#toTop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:150}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--ink);color:#fff}
+
+@media(max-width:640px){
+  body{font-size:15.5px}
+  .chapter{padding:24px 18px 20px;border-radius:20px}
+  .sec{padding:54px 0 8px}
+  .hero{padding:52px 0 42px}
+  .speaker-card .sep{display:none}
+  .tl-item{grid-template-columns:92px 22px 1fr}
+  .tl-date{font-size:12px}
+  .bar-row{grid-template-columns:86px 1fr 44px}
+  .reflection h3{font-size:22px}
+  .quiz{padding:20px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+@media print{
+  .topnav,#progress,#toTop,.hero-wave{display:none !important}
+  body{background:#fff}
+  .chapter,.reflection,.card{box-shadow:none;break-inside:avoid}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <svg class="hero-wave" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#2dd4bf" stop-opacity="0"/>
+        <stop offset=".25" stop-color="#2dd4bf" stop-opacity=".9"/>
+        <stop offset=".55" stop-color="#fde68a"/>
+        <stop offset=".8" stop-color="#fb923c"/>
+        <stop offset="1" stop-color="#e8590c" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 170 L130 170 L142 170 L150 164 L158 180 L166 150 L174 198 L182 128 L190 226 L198 110 L206 244 L214 136 L222 200 L230 160 L238 176 L246 168 L262 170 L420 170 L432 170 L440 166 L448 176 L456 160 L464 186 L472 142 L480 206 L488 120 L496 232 L504 150 L512 188 L520 166 L530 172 L548 170 L760 170 L772 170 L780 165 L788 178 L796 158 L804 190 L812 136 L820 214 L828 104 L836 240 L844 126 L852 204 L860 156 L868 180 L876 166 L886 172 L904 170 L1150 170 L1162 170 L1170 164 L1178 180 L1186 152 L1194 196 L1202 132 L1210 218 L1218 112 L1226 236 L1234 140 L1242 194 L1250 162 L1258 178 L1266 168 L1284 170 L1600 170"/>
+    <path class="w2" d="M0 190 L200 190 L212 184 L224 196 L236 176 L248 206 L260 160 L272 218 L284 172 L296 198 L308 184 L320 190 L560 190 L572 184 L584 196 L596 178 L608 204 L620 164 L632 212 L644 176 L656 196 L668 186 L680 190 L980 190 L992 184 L1004 196 L1016 178 L1028 204 L1040 166 L1052 210 L1064 178 L1076 196 L1088 186 L1100 190 L1600 190"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="kicker">地球物理通論 · 專題演講紀錄</div>
+    <h1>爆炸地震學</h1>
+    <p class="subtitle">當大地成為證人——從地震波形讀出沒有目擊證人的事件</p>
+    <p class="subtitle2">近地表爆炸事件之地面最大速度（PGV）衰減關係研究</p>
+    <div class="meta">
+      <span>📅 2026-11-18</span>
+      <span>📍 臺北市立大學</span>
+      <span>🎓 地球物理通論</span>
+      <span>🎙 專題演講</span>
+    </div>
+    <div class="speaker-card">
+      <div class="avatar">梁</div>
+      <div>
+        <strong>梁文宗 博士</strong>
+        <span>中央研究院地球科學研究所</span>
+      </div>
+      <div class="sep"></div>
+      <div>
+        <strong>紀錄者</strong>
+        <span>彭可安 · 地球環境暨生物資源學系</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= NAV ================= -->
+<nav class="topnav" aria-label="頁面導覽">
+  <div class="wrap">
+    <span class="brand"><i>◉</i> 爆炸地震學</span>
+    <a class="nl" href="#summary">摘要</a>
+    <a class="nl" href="#notes">演講紀錄</a>
+    <a class="nl" href="#calc">互動試算</a>
+    <a class="nl" href="#quiz">小測驗</a>
+    <a class="nl" href="#reflection">演講心得</a>
+    <a class="nl" href="#refs">參考資料</a>
+  </div>
+</nav>
+
+<!-- ================= SUMMARY ================= -->
+<section class="sec" id="summary">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">At a Glance</div>
+      <h2>三分鐘看懂這場演講</h2>
+      <p>如果地震學是一門讀懂地球的語言，那麼「爆炸地震學」就是它的鑑識科學：在沒有目擊證人的現場，只用波形還原事件發生的經過。</p>
+    </div>
+
+    <div class="summary-grid">
+      <div class="card sum-card reveal">
+        <div class="num">01 / FORENSIC</div>
+        <h3>法醫地震學</h3>
+        <p>分析地震波形訊號，重建恐怖攻擊、管線爆炸、核試爆、礦坑坍塌等意外事件的原貌，回答「何時、何地、多大、什麼類型」。</p>
+      </div>
+      <div class="card sum-card reveal">
+        <div class="num">02 / MONITORING</div>
+        <h3>核試爆的地震觀測</h3>
+        <p>核爆與天然地震在 mb–Ms 關係、Pg/Lg 頻譜比、震源深度與震源機制上各有特徵；2017 年北韓核試的震源反演顯示爆炸分量約占 42%。</p>
+      </div>
+      <div class="card sum-card reveal">
+        <div class="num">03 / TAIGER</div>
+        <h3>TAIGER 炸測實驗</h3>
+        <p>2006–2009 年台灣大地動力學國際合作研究計畫，以 10 次陸地炸測與海上震測，把台灣地殼當成巨大的實驗室。</p>
+      </div>
+      <div class="card sum-card reveal">
+        <div class="num">04 / ATTENUATION</div>
+        <h3>PGV 衰減關係式</h3>
+        <p>以岩盤測站資料建立近地表爆炸事件的 PGV 衰減公式，並成功回推 2014 年高雄氣爆的區域規模 ML ≈ 2.38。</p>
+      </div>
+    </div>
+
+    <div class="big-stat reveal">
+      <div class="stat"><b>6 次</b><span>北韓核試爆（2006–2017）</span><small>規模從 mb 4.3 到 mb 6.3</small></div>
+      <div class="stat"><b>10 次</b><span>TAIGER 炸測實驗</span><small>炸藥量 500 – 3,000 kg</small></div>
+      <div class="stat"><b>42 %</b><span>2017 北韓核試爆炸分量</span><small>總地震矩對應 Mw 5.2</small></div>
+      <div class="stat"><b>ML 2.38</b><span>2014 高雄氣爆推估規模</span><small>由 PGV 衰減公式反推</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LECTURE NOTES ================= -->
+<section class="sec" id="notes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Lecture Notes</div>
+      <h2>演講內容紀錄</h2>
+      <p>以下依梁文宗老師投影片的六個章節整理，保留演講中的關鍵數據、公式與案例，並補充簡短的背景說明，方便複習與對照。</p>
+    </div>
+
+    <div class="chapter-nav reveal">
+      <a href="#ch1"><b>01</b> 什麼是爆炸／法醫地震學？</a>
+      <a href="#ch2"><b>02</b> 北韓核試爆的地震觀測</a>
+      <a href="#ch3"><b>03</b> TAIGER 炸測實驗</a>
+      <a href="#ch4"><b>04</b> 衰減關係式的建立</a>
+      <a href="#ch5"><b>05</b> 衰減關係式的應用</a>
+      <a href="#ch6"><b>06</b> 結論</a>
+    </div>
+
+    <!-- CH 1 -->
+    <article class="chapter reveal" id="ch1">
+      <div class="chapter-head">
+        <div class="chapter-no">01</div>
+        <div>
+          <h3>什麼是爆炸／法醫地震學？</h3>
+          <div class="en">Explosion / Forensic Seismology</div>
+        </div>
+      </div>
+      <div class="quote">
+        <b>核心定義：</b>在沒有目擊證人的情況下，運用地震學原理分析地震波形訊號來抽絲剝繭，重建引起地動訊號的意外事件原貌。
+      </div>
+      <p>地震儀記錄到的地面振動不一定來自天然地震。演講開頭用一張示意圖（UCRL-TR-52000-09-3）說明：火山活動、大氣爆炸、意外與恐怖攻擊、礦場爆破、地震斷層錯動、機械振動、礦坑坍塌與岩爆、核子試爆，都會在地表或地下產生可以被觀測到的波動；有些訊號透過地震波傳遞，有些則以空氣中的聲波或紅外聲波傳播，因此除了地震儀，還可能用到水下聽音器、聲波記錄與衛星訊號。</p>
+
+      <h4>可能的地動來源</h4>
+      <div class="source-grid">
+        <div class="source-chip"><span class="ic">🌋</span><div>火山活動<small>Volcanoes</small></div></div>
+        <div class="source-chip"><span class="ic">💥</span><div>大氣爆炸<small>Atmospheric explosions</small></div></div>
+        <div class="source-chip"><span class="ic">🎯</span><div>意外與恐怖攻擊<small>Accidents and terrorism</small></div></div>
+        <div class="source-chip"><span class="ic">⛏️</span><div>礦場爆破<small>Mine blast</small></div></div>
+        <div class="source-chip"><span class="ic">🌐</span><div>地震斷層<small>Earthquake fault</small></div></div>
+        <div class="source-chip"><span class="ic">⚙️</span><div>機械振動<small>Machinery</small></div></div>
+        <div class="source-chip"><span class="ic">🪨</span><div>礦坑坍塌與岩爆<small>Mine collapse &amp; rock bursts</small></div></div>
+        <div class="source-chip"><span class="ic">☢️</span><div>核子試爆<small>Nuclear test</small></div></div>
+      </div>
+
+      <h4>法醫地震學實例</h4>
+      <div class="case-grid">
+        <div class="case">
+          <div class="yr">1998</div>
+          <h5>肯亞美國大使館恐怖攻擊</h5>
+          <p>爆炸產生的地震波被用來定位與辨識事件性質。</p>
+        </div>
+        <div class="case">
+          <div class="yr">2000</div>
+          <h5>北海俄羅斯庫爾斯克號核潛艦魚雷室爆炸</h5>
+          <p>水下爆炸訊號協助重建爆炸的位置與規模。</p>
+        </div>
+        <div class="case">
+          <div class="yr">2000</div>
+          <h5>美國新墨西哥州瓦斯輸送管線爆炸案</h5>
+          <p>沿線測站記錄到波形，協助判斷爆炸位置與傳播方向。</p>
+        </div>
+        <div class="case">
+          <div class="yr">2017</div>
+          <h5>南韓浦項地熱發電廠開發觸發 M5.4 地震</h5>
+          <p>工程活動與地震的關聯，同樣需要靠地震學證據來釐清。</p>
+        </div>
+      </div>
+      <p class="note">這些案例的共同點：事件發生時往往沒有直接目擊者，或各方說法不一；波形資料成為可以重複檢驗的客觀證據。</p>
+    </article>
+
+    <!-- CH 2 -->
+    <article class="chapter reveal" id="ch2">
+      <div class="chapter-head">
+        <div class="chapter-no">02</div>
+        <div>
+          <h3>北韓核試爆的地震觀測</h3>
+          <div class="en">Monitoring DPRK Nuclear Tests · 2006–2017</div>
+        </div>
+      </div>
+
+      <h4>CTBTO：全面核試爆禁止條約組織</h4>
+      <p>CTBTO（Comprehensive Nuclear-Test-Ban Treaty Organization）負責監測全球核試爆。講者用一張各國核試次數的圖表說明核試的歷史規模：美國累計 1,054 次、蘇聯 715 次、法國 210 次、中國與英國各 45 次，而北韓、巴基斯坦、印度各 6 次；圖表註明當時北韓是唯一仍在持續進行核試的國家。</p>
+      <div class="chart-box" id="ctbtoChart">
+        <div class="chart-title">各國歷史核試次數（How many nuclear tests have countries conducted?）</div>
+        <div class="bar-row"><div class="lbl">美國</div><div class="bar-track"><div class="bar-fill" data-w="1054"></div></div><div class="val">1,054</div></div>
+        <div class="bar-row"><div class="lbl">蘇聯</div><div class="bar-track"><div class="bar-fill" data-w="715"></div></div><div class="val">715</div></div>
+        <div class="bar-row"><div class="lbl">法國</div><div class="bar-track"><div class="bar-fill" data-w="210"></div></div><div class="val">210</div></div>
+        <div class="bar-row"><div class="lbl">中國</div><div class="bar-track"><div class="bar-fill" data-w="45"></div></div><div class="val">45</div></div>
+        <div class="bar-row"><div class="lbl">英國</div><div class="bar-track"><div class="bar-fill" data-w="45"></div></div><div class="val">45</div></div>
+        <div class="bar-row"><div class="lbl">北韓</div><div class="bar-track"><div class="bar-fill dprk" data-w="6"></div></div><div class="val">6</div></div>
+        <div class="bar-row"><div class="lbl">巴基斯坦</div><div class="bar-track"><div class="bar-fill" data-w="6"></div></div><div class="val">6</div></div>
+        <div class="bar-row"><div class="lbl">印度</div><div class="bar-track"><div class="bar-fill" data-w="6"></div></div><div class="val">6</div></div>
+        <div class="chart-foot">資料依講者投影片重繪（原始圖表版權 NTI / CNS，2017 年更新）。條形長度以 1,054 次為滿刻度。</div>
+      </div>
+
+      <h4>北韓核試爆與地震波形資料</h4>
+      <p>北韓的核試場位於<strong>豐溪里（Punggye-ri Nuclear Test Site）</strong>。中國牡丹江測站（IC.MDJ）距離開試場約 370 公里，是觀測北韓核試的重要區域測站；此外也整合了 KSRS、F-net、GSN、CDSN、BAT3 等測站的波形資料。從 2006 到 2017 年，六次核試在牡丹江測站都留下清楚的波形，規模越大、振幅也越大，波形上可以辨認出 Pn、Pg、Lg 與表面雷利波等不同波相。</p>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">2006/10/09</div><div class="tl-dot"></div><div class="tl-body">第一次核試，<b>mb 4.3</b></div></div>
+        <div class="tl-item"><div class="tl-date">2009/05/25</div><div class="tl-dot"></div><div class="tl-body">第二次核試，<b>mb 4.7</b></div></div>
+        <div class="tl-item"><div class="tl-date">2013/02/12</div><div class="tl-dot"></div><div class="tl-body">第三次核試，<b>mb 5.1</b></div></div>
+        <div class="tl-item"><div class="tl-date">2016/01/06</div><div class="tl-dot"></div><div class="tl-body">第四次核試，<b>mb 5.1</b></div></div>
+        <div class="tl-item"><div class="tl-date">2016/09/09</div><div class="tl-dot"></div><div class="tl-body">第五次核試，<b>mb 5.3</b></div></div>
+        <div class="tl-item"><div class="tl-date">2017/09/03</div><div class="tl-dot"></div><div class="tl-body">第六次核試，<b>mb 6.3</b>（Mw 5.2），為歷次最大</div></div>
+      </div>
+
+      <h4>核試爆與天然地震的差異：五個觀察角度</h4>
+      <div class="method-grid">
+        <div class="method">
+          <div class="k">A · MAGNITUDE</div>
+          <h5>mb vs. Ms</h5>
+          <p>核爆的體波規模 mb 與表面波規模 Ms 不成比例：相同 mb 下，核爆的 Ms 明顯偏低，落在實驗篩選線（Ms = 1.25 mb − 2.2）下方；天然地震則多分布在趨勢帶上。</p>
+        </div>
+        <div class="method">
+          <div class="k">B · SPECTRAL RATIO</div>
+          <h5>Pg/Lg 頻譜比</h5>
+          <p>區域地震波的 P 波與 Lg 波振幅比，對震源類型很敏感。爆炸的 Pg/Lg 比天然地震高，尤其在數 Hz 的頻段；2017 年北韓核試在牡丹江測站的 log₁₀(Pg/Lg) 明顯為正。</p>
+        </div>
+        <div class="method">
+          <div class="k">C · DEPTH</div>
+          <h5>震源深度</h5>
+          <p>核試爆通常非常淺（例如 2017 年事件反演時假設深度約 1 公里），天然地震則分布在地殼或更深處。</p>
+        </div>
+        <div class="method">
+          <div class="k">D · MODELING</div>
+          <h5>震源機制反演</h5>
+          <p>透過來自多個測站的低頻波形與 P 波極性聯合反演，可以得到震源類型；爆炸事件會出現顯著的等向（ISO）分量，而非單純的雙力偶（DC）。</p>
+        </div>
+        <div class="method">
+          <div class="k">E · OTHERS</div>
+          <h5>其他特徵</h5>
+          <p>例如波形形狀、頻率成分、體波與表面波的能量分配，以及與附近天然地震的比較等，都是輔助判斷的線索。</p>
+        </div>
+      </div>
+
+      <div class="highlight">
+        <h4>案例解碼：2017 年 9 月 3 日北韓核試</h4>
+        <p>加州大學柏克萊分校的震源類型反演（Nayak &amp; Dreger, 2015 方法）：使用 BJT、HIA、MDJ、INCN 等測站的長週期（0.02–0.05 Hz）完整波形，聯合 34 個遠震 P 波極性，得到此事件具有<strong>顯著的爆炸分量</strong>。</p>
+        <div class="hl-stats">
+          <div class="hl-stat"><b>mb 6.3</b><span>體波規模</span></div>
+          <div class="hl-stat"><b>Mw 5.2</b><span>總地震矩 7.94 × 10²³ dyne·cm</span></div>
+          <div class="hl-stat"><b>42 %</b><span>爆炸分量占比</span></div>
+          <div class="hl-stat"><b>Mw 4.95</b><span>爆炸分量 3.36 × 10²³ dyne·cm</span></div>
+        </div>
+        <p>反演結果的來源分量比例為：等向分量 ISO 42%、補償線性向量偶極 CLVD 24%、雙力偶 DC 34%；變異數縮減（variance reduction）約 70.3%。在震源類型圖（Hudson et al., 1989）上，最佳解明顯偏離偏量線、朝向爆炸端，支持此事件為爆炸性質。</p>
+      </div>
+
+      <h4>爆炸事件常見的地震波：Pg、Pn 與 Lg</h4>
+      <div class="two-col">
+        <div class="figure">
+          <svg viewBox="0 0 640 330" role="img" aria-label="Pg、Pn、Lg 波在皮層與莫荷面之間傳播的示意圖">
+            <defs>
+              <linearGradient id="crustG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#cbb48f"/><stop offset="1" stop-color="#9c7f58"/>
+              </linearGradient>
+              <linearGradient id="mantleG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#6b7f8f"/><stop offset="1" stop-color="#3f5464"/>
+              </linearGradient>
+            </defs>
+            <rect x="20" y="90" width="600" height="122" rx="10" fill="url(#crustG)"/>
+            <rect x="20" y="212" width="600" height="86" rx="10" fill="url(#mantleG)"/>
+            <text x="36" y="118" font-size="15" font-weight="700" fill="#3b2a14">Crust 地殼</text>
+            <text x="36" y="300" font-size="15" font-weight="700" fill="#e2ecf3">Upper Mantle 上部地函</text>
+            <line x1="20" y1="212" x2="620" y2="212" stroke="#111827" stroke-width="4"/>
+            <text x="556" y="234" font-size="13" font-weight="700" fill="#111827" text-anchor="end">MOHO 莫荷面</text>
+            <!-- source -->
+            <g transform="translate(96,168)">
+              <circle r="15" fill="#fff7ed" stroke="#e8590c" stroke-width="3"/>
+              <path d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3 Z" fill="#e8590c"/>
+            </g>
+            <text x="96" y="142" font-size="14" font-weight="700" fill="#7c2d12" text-anchor="middle">Source 震源</text>
+            <!-- receiver -->
+            <g transform="translate(540,90)">
+              <path d="M0 0 L-13 -20 L13 -20 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+            </g>
+            <text x="540" y="58" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="middle">Receiver 測站</text>
+            <!-- Pg/Sg direct wave -->
+            <path d="M110 158 Q320 95 526 96" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-dasharray="1 0"/>
+            <circle cx="110" cy="158" r="4" fill="#16a34a"/><circle cx="526" cy="96" r="4" fill="#16a34a"/>
+            <text x="318" y="112" font-size="14" font-weight="800" fill="#15803d" text-anchor="middle">Pg / Sg（直達波）</text>
+            <!-- Pn head wave -->
+            <path d="M110 170 L190 206 L492 206 L528 98" fill="none" stroke="#2563eb" stroke-width="3"/>
+            <text x="342" y="232" font-size="14" font-weight="800" fill="#1d4ed8" text-anchor="middle">Pn（沿莫荷面折射的頭波）</text>
+            <!-- Lg multiply reflected -->
+            <path d="M110 176 L180 100 L250 192 L320 104 L390 190 L460 110 L526 100" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="6 4" opacity=".9"/>
+            <text x="300" y="182" font-size="13.5" font-weight="800" fill="#6d28d9" text-anchor="middle">Lg（地殼波導內多次反射）</text>
+            <text x="620" y="322" font-size="11.5" fill="#57534e" text-anchor="end">示意圖重繪，非依實際比例</text>
+          </svg>
+          <div class="figcap">圖：爆炸事件常見的區域波相（依講者投影片重繪）</div>
+        </div>
+        <div>
+          <p><strong>Lg 波</strong>是在地殼波導中多次反射的剪力波，以平均約 <strong>3.5 km/s</strong> 的地殼剪力波速度傳播，常在區域地震（約 120–2000 公里）中被觀測到。</p>
+          <p>爆炸震源以膨脹（體積變化）為主，會產生較強的 P 波；天然地震則以剪切滑動為主，S 波相對較強。因此「P 波 / Lg 波」的振幅或頻譜比，就成了區分爆炸與天然地震的重要指標。</p>
+          <p class="note">Pg：在地殼內傳播的直達 P 波；Pn：在莫荷面下方折射、沿上部地函傳播的頭波；Lg：地殼波導中的多次反射 S 波，沒有對應的 P 波版本。</p>
+        </div>
+      </div>
+
+      <h4>Pg vs. Lg 頻譜比法：實際怎麼做？</h4>
+      <div class="steps">
+        <div class="step"><b>選取波形：</b>以 IU.YAK 測站（距事件約 2303 公里）的三分量寬頻波形為例，觀察徑向、切向與垂直向記錄。</div>
+        <div class="step"><b>帶通濾波：</b>保留約 <b>0.25–5 Hz</b> 的頻段，標定 P 波、S 波與 Lg 波的到時。</div>
+        <div class="step"><b>設定時窗：</b>Pg 取 P 波到時後約 25 秒的窗；Lg 依視速度 <b>2.8–3.5 km/s</b> 界定。講者引用各地區的 Lg 視速度：美國 3.0–3.6 km/s（Taylor, 1996）、日本 2.8–3.5 km/s（Furumura et al., 2014）、中國 3.0–3.6 km/s（Zhao et al., 2010）。</div>
+        <div class="step"><b>頻譜平均：</b>各段小時間窗以 <b>50% 重疊</b>計算頻譜，疊加後再取平均，得到 Pg 與 Lg 的頻譜。</div>
+        <div class="step"><b>比較 log₁₀(Pg/Lg)：</b>對不同頻率作圖。爆炸事件（含核試與化學爆炸）的比值明顯大於天然地震，例如 Taylor（1996）的結果中爆炸約在 +0.3 到 +0.6 之間，而地震接近 0；Kim 等人（2007）在牡丹江測站的三分量結果也顯示 2017 年核試的比值最高。</div>
+      </div>
+
+      <h4>噪訊的影響：越遠越難比</h4>
+      <p>頻譜比法並非距離越遠越好。講者比較了四個測站（KS.SEO2 463 km、IU.YSS 1261 km、IC.ENH 2142 km、IC.KMI 3019 km）的 Pg、Lg 與噪訊頻譜：隨著距離增加，訊號高頻衰減、噪訊相對上升，可用的頻段越來越窄。這表示在挑選測站與頻段時，必須先檢查訊噪比，不能把同一套參數套用到所有資料上。</p>
+
+      <h4>表面雷利波（Surface Rayleigh Wave，20 秒）</h4>
+      <p>除了 Pg/Lg 之外，長週期的表面波也很重要。以 2017/09/03 核試為例，原始波形的振幅頻譜在 <strong>f = 0.05 Hz（T = 20 秒）</strong> 附近有明顯峰值；以中心頻率 0.05 Hz 的高斯濾波取出 20 秒雷利波後，可以清楚看到波列隨距離的到達時間，紅虛線對應的群速度約 <strong>U = 3.35 km/s</strong>，下方封包曲線則描述振幅隨距離的變化。</p>
+      <p>有趣的是，把 2017 年核試的 P 波（3 Hz）與表面波（20 秒）振幅分別對距離作圖，會發現表面波在 <strong>900–1100 公里</strong>附近出現相對較大的振幅，衰減並不是單調的。講者解釋，這和日本海下方地下構造的不均質性有關：<span class="tag">高速異常區 → 散焦</span><span class="tag teal">低速異常區 → 聚焦</span>，波在通過速度異常區時會像光線經過透鏡一樣被重新分布。這也呼應講者的結論之一：2017 年北韓核試驗產生的雷利波在相近距離下的振幅衰減有明顯空間差異，可歸因於日本海下方地下構造的不均質性。</p>
+      <p class="note">相關構造成像可參考講者引用的 Furumura et al. (2014) 與 Witek et al. (2014)。</p>
+    </article>
+
+    <!-- CH 3 -->
+    <article class="chapter reveal" id="ch3">
+      <div class="chapter-head">
+        <div class="chapter-no">03</div>
+        <div>
+          <h3>TAIGER 炸測實驗</h3>
+          <div class="en">TAiwan Integrated GEodynamic Research · 2006–2009</div>
+        </div>
+      </div>
+      <p><strong>TAIGER</strong> 是「台灣大地動力學國際合作研究計畫」（TAiwan Integrated GEodynamic Research），執行期間為 2006–2009 年（Wang et al., 2011）。計畫結合了海上震測（MCS，多頻道震測，使用氣槍 air gun 與研究船 RV Marcus Langseth，並於 2009 年進行海陸聯測）以及 2008 年的陸地炸測（land explosion seismic experiments），目標是透視台灣造山帶的地殼構造。</p>
+      <div>
+        <span class="tag">🚢 RV Marcus Langseth 研究船</span>
+        <span class="tag">💨 Air gun 氣槍</span>
+        <span class="tag">🔩 鑽井埋設炸藥＋角礫石覆蓋</span>
+        <span class="tag">🎚 Geophone 檢波器</span>
+        <span class="tag">📦 Texan 記錄器（Reftek RT125）</span>
+      </div>
+
+      <h4>TAIGER 計畫期間的 10 次炸測實驗</h4>
+      <p>炸測點分為北部線（N1、N2、N3、N3P、N4）與南部線（S1、S2、S3、S3P、S4），以鑽井方式埋設炸藥，並在測線上密集布置檢波器與 Texan 記錄器。各炸測點的炸藥量與中央氣象署（CWB）觀測到的區域規模 ML 如下：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>炸測點</th><th class="num">炸藥量（kg）</th><th class="num">CWB ML</th><th>炸測點</th><th class="num">炸藥量（kg）</th><th class="num">CWB ML</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>S1</b></td><td class="num">1000</td><td class="num"><span class="badge-ml">3.02</span></td><td><b>N1</b></td><td class="num">750</td><td class="num"><span class="badge-ml">2.56</span></td></tr>
+            <tr><td><b>S2</b></td><td class="num">750</td><td class="num"><span class="badge-ml">2.62</span></td><td><b>N2</b></td><td class="num">750</td><td class="num"><span class="badge-ml">1.55</span></td></tr>
+            <tr><td><b>S3</b></td><td class="num">500</td><td class="num"><span class="badge-ml">1.89</span></td><td><b>N3</b></td><td class="num">750</td><td class="num"><span class="badge-ml">2.10</span></td></tr>
+            <tr><td><b>S3P</b></td><td class="num">1500</td><td class="num"><span class="badge-ml">1.78</span></td><td><b>N3P</b></td><td class="num">3000</td><td class="num"><span class="badge-ml">2.67</span></td></tr>
+            <tr><td><b>S4</b></td><td class="num">750</td><td class="num"><span class="badge-ml">2.30</span></td><td><b>N4</b></td><td class="num">1000</td><td class="num"><span class="badge-ml">2.43</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>從表中可以發現，炸藥量與 ML 並不是單純的正比關係：S1 用 1000 kg 得到 ML 3.02，N3P 用了 3000 kg 卻只有 ML 2.67，而 S3P 用 1500 kg 只得到 ML 1.78。這說明每次爆破的「爆炸效率」並不相同。</p>
+
+      <h4>影響爆炸轉換為地震波能量的因素（Bath, 1979）</h4>
+      <div class="method-grid">
+        <div class="method"><div class="k">YIELD</div><h5>當量</h5><p>炸藥量愈大，轉換成的震波能量愈大。</p></div>
+        <div class="method"><div class="k">DEPTH</div><h5>爆炸深度</h5><p>深度愈深，轉換成震波能量的效能愈好；TAIGER 的做法是鑽井下炸藥後覆蓋上角礫石。</p></div>
+        <div class="method"><div class="k">MEDIUM</div><h5>炸點周遭介質的特性</h5><p>花崗岩與岩鹽轉換地震能量的效能高。</p></div>
+        <div class="method"><div class="k">COUPLING</div><h5>炸藥與周遭介質的耦合程度</h5><p>鬆垮或緊實會改變能量傳遞的效率。</p></div>
+        <div class="method"><div class="k">ENERGY BUDGET</div><h5>大部分能量去哪裡了？</h5><p>大部分能量轉換為光、熱、聲波和地面及圍岩的破壞，真正變成地震波的比例其實不高。</p></div>
+      </div>
+
+      <h4>資料處理流程：從計數值到真實地面速度</h4>
+      <div class="steps">
+        <div class="step"><b>去除儀器響應：</b>原始資料是儀器輸出的計數值（count）。依 <span style="font-family:var(--mono);color:#7c2d12">Z(ω) = S(ω) * E(ω) * a(ω) * I(ω) = u(ω) * I(ω)</span> 的關係，把儀器響應 I(ω) 移除，得到真實的地面振動速度 u(ω)（m/s）。投影片以 Texan 檢波器（62026 測站，距離 7.4 公里）示範：左圖是原始數據，右圖是去除儀器響應後的真實地動。</div>
+        <div class="step"><b>時頻圖分析：</b>比較 14.7 公里與 50.1 公里測站的波形與時頻圖，可以看到 P 波、S 波到時，以及隨著距離增加，高頻成分逐漸衰減的現象。</div>
+        <div class="step"><b>資料品質檢驗（SNR）：</b>以高通濾波（hp 2 Hz）後的波形，分別界定噪訊窗（Noise）與訊號窗（Signal），計算訊噪比，剔除品質不佳的測站。</div>
+        <div class="step"><b>主頻高斯濾波：</b>以中心頻率 f0 的高斯濾波器取出特定頻段的能量。例如 N3 炸測在 5 Hz 的記錄段，可以清楚看到走時曲線；對單一測站（距離 32.4 公里）濾波後，再由封包線找出訊號峰值與噪聲峰值。</div>
+        <div class="step"><b>取得 PGV：</b>由封包線的峰值得到該頻段的地表最大速度（Peak Ground Velocity）。例如該筆資料的 SNR = 22.0，最後才進入衰減關係式的分析。</div>
+      </div>
+    </article>
+
+    <!-- CH 4 -->
+    <article class="chapter reveal" id="ch4">
+      <div class="chapter-head">
+        <div class="chapter-no">04</div>
+        <div>
+          <h3>近地表爆炸事件衰減關係式的建立</h3>
+          <div class="en">Building the PGV Attenuation Relationship</div>
+        </div>
+      </div>
+
+      <h4>從地震衰減關係談起</h4>
+      <p>地表振動隨距離衰減的經驗公式，最早多建立在天然地震資料上。講者先回顧兩個經典形式：</p>
+      <div class="formula">
+        log(PGV<sub>h</sub>) = a log(X) + bX + cM + d
+        <small>Joyner &amp; Boore, 1981（X：距離；M：規模；PGV<sub>h</sub>：垂直向地表最大速度）</small>
+      </div>
+      <div class="formula">
+        ln PGV(NTO) = −0.839 ln(X + 4.86) − 0.0023·X + 1.385·Mw − 3.889
+        <small>1999 年集集地震衰減關係（Liu &amp; Tsai, 2005），SD = 0.879</small>
+      </div>
+      <div class="formula">
+        ln(PGA<sub>ij</sub>) = c₁ + c₂M<sub>i</sub> + c₃ ln(R<sub>ij</sub> + c₄ e<sup>c₅M<sub>i</sub></sup>) + ln ε
+        <small>Campbell, 1981（PGA：最大加速度）</small>
+      </div>
+
+      <h4>觀測到的 5 Hz PGV<sub>h</sub> 隨距離衰減</h4>
+      <p>把 TAIGER 炸測資料以 5 Hz 為主頻濾波後，分別畫出北部線（N1、N2、N3、N3P、N4）與南部線（S1、S2、S3、S3P、S4）的 PGV<sub>h</sub> 對距離散點圖，縱軸為對數刻度（10⁻¹⁰ 至 10⁻² m/s）。整體趨勢是距離越遠、PGV 越小，且相同距離下，炸藥量較大的炸測（例如 N3P 3000 kg）通常有較大的振幅。南部線在約 0.5–3 公里處出現一群振幅偏高的資料點（投影片以紅色虛線框標示），顯示近場的衰減行為可能受到場址或路徑效應影響，也預告了後來的顏色差異。</p>
+
+      <h4>多層下潛波（Multiple Diving Waves）</h4>
+      <p>為什麼衰減曲線會偏離簡單的線性趨勢？講者引用 Huang et al. (2013) 的 TAIGER S2–EW 記錄段與地質剖面：從海岸平原、西部麓山帶、中央山脈（板岩帶與大南澳雜岩）到海岸山脈，地下速度隨深度快速增加，形成陡峭的速度梯度，地震波會以「下潛波」的形式在速度梯度層中不斷折返。講者展示了 1D 速度模型（Model-CWB、Model-1D、Model-WEST、Model-EAST）與走時曲線、射線路徑，並以 2005/10/25 的中央氣象署強震記錄（CHY031，極淺層地震）為例，波形上可辨認 P、PP、PPP、S、SS、SSS 等多重波相。這提醒我們：真實的地下構造會讓單一波相假設失真，衰減式的參數也必須考量這些傳播效應。</p>
+
+      <h4>反演結果</h4>
+      <div class="highlight">
+        <h4>PGV<sub>h</sub> 衰減關係式</h4>
+        <p style="font-family:var(--mono);font-size:17px;color:#fde68a !important;margin-bottom:8px">log(PGV<sub>h</sub>) = a log(X) + bX + c M<sub>L</sub> + d</p>
+        <div class="hl-stats">
+          <div class="hl-stat"><b>a = −1.41</b><span>距離項係數</span></div>
+          <div class="hl-stat"><b>c = 1.16</b><span>規模項係數</span></div>
+          <div class="hl-stat"><b>d = −6.63</b><span>常數項</span></div>
+          <div class="hl-stat"><b>b 未列</b><span>投影片未給出 b 的數值</span></div>
+        </div>
+        <p>模型預測值（十字）與觀測值大致落在同一趨勢帶上；右圖以 ML = 1 到 5 的預測線與實際資料比對。評估圖中，觀測 PGV 對預測 PGV 的散點大致沿著紅虛線（1:1 線）分布；PGV 殘差值的直方圖則以 0 為中心、呈左右對稱的鐘形分布，顯示模型沒有明顯的系統性偏差。</p>
+      </div>
+      <p>講者也提醒這個公式的<strong>限制</strong>：它主要是由<strong>岩盤測站</strong>的資料建立的；西部平原地區所觀測到的 PGV 衰減特性與岩盤測站呈現的型態有顯著差異。因此，發生在平原地區之近地表爆炸事件的衰減方程式，仍有待進一步建立。</p>
+    </article>
+
+    <!-- CH 5 -->
+    <article class="chapter reveal" id="ch5">
+      <div class="chapter-head">
+        <div class="chapter-no">05</div>
+        <div>
+          <h3>衰減關係式的應用：2014 高雄氣爆</h3>
+          <div class="en">Application · 2014 Kaohsiung Gas Pipeline Explosion</div>
+        </div>
+      </div>
+      <p>2014 年 7 月 31 日深夜，高雄市發生嚴重的瓦斯管線氣爆事件。講者展示事件後的現場照片，以及南部地區測站的分布圖：藍色菱形是氣爆位置，紅色方塊是記錄到訊號的測站。</p>
+      <p>把各測站記錄到的波形依距離排列（記錄段），可以看到 P 波到時形成的走時曲線；再把各測站的峰值地面速度（圖上標為 VPGV，單位 cm/s）對距離作圖，並疊上由 TAIGER 資料建立的 5 Hz 衰減參考線（ML = 2 與 ML = 3 的紅色虛線）及 5 Hz N3P 炸測資料（青色點）。高雄氣爆的資料點（黃色圓點）落在 ML = 2 與 ML = 3 之間，由此推估其區域規模約為：</p>
+      <div class="highlight" style="text-align:center">
+        <div style="font-size:13px;letter-spacing:.12em;color:#bfb8ae">ESTIMATED LOCAL MAGNITUDE</div>
+        <div style="font-family:var(--mono);font-size:44px;font-weight:800;color:#fde68a;line-height:1.3">M<sub>L</sub> = 2.38</div>
+        <p style="margin:0">2014 高雄氣爆事件的估計規模（講者投影片）</p>
+      </div>
+      <p>這個結果的意義在於：一套由人工炸測實驗建立起來的經驗公式，能夠回頭應用在真實的災害事件上，提供獨立於新聞報導與現場勘查之外的量化資訊。當然，講者也再次強調，平原區的場址效應與衰減特性仍有待更完整的研究。</p>
+    </article>
+
+    <!-- CH 6 -->
+    <article class="chapter reveal" id="ch6">
+      <div class="chapter-head">
+        <div class="chapter-no">06</div>
+        <div>
+          <h3>結論</h3>
+          <div class="en">Conclusions</div>
+        </div>
+      </div>
+      <div class="concl">
+        <div class="concl-item"><div class="n">1</div><div>2017 年北韓核試驗所產生之雷利波在相近距離下的振幅衰減呈現明顯的空間差異，此現象可歸因於日本海下方地下構造的不均質性。</div></div>
+        <div class="concl-item"><div class="n">2</div><div>利用 TAIGER 計畫岩盤測站的地震波形資料，建立了<strong>首個適用於近地表爆炸事件之最大地動速度（PGV）衰減方程式</strong>。</div></div>
+        <div class="concl-item"><div class="n">3</div><div>西部平原地區所觀測到的 PGV 衰減特性與岩盤測站所呈現的衰減型態有顯著差異。</div></div>
+        <div class="concl-item"><div class="n">4</div><div>炸藥使用量與觀測所得之區域規模（ML）之間的關係顯示，各次爆破的爆炸效率並不相同。推測此差異可能與當地地質條件、耦合效果，以及實際引爆之炸藥量有關。</div></div>
+        <div class="concl-item"><div class="n">5</div><div>透過所建立的衰減公式，成功推估出 2014 年高雄氣爆事件所對應之區域規模。</div></div>
+        <div class="concl-item"><div class="n">6</div><div>發生於平原地區之近地表爆炸事件的衰減方程式，仍有待進一步建立。</div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= CALCULATOR ================= -->
+<section class="sec" id="calc">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Interactive</div>
+      <h2>互動試算：PGV<sub>h</sub> 衰減關係式</h2>
+      <p>拉動滑桿，輸入距離 X 與區域規模 M<sub>L</sub>，即時計算講者投影片中的垂直向地表最大速度 PGV<sub>h</sub>，並在對數座標圖上標出位置。</p>
+    </div>
+
+    <div class="calc-grid reveal">
+      <div class="calc-panel">
+        <div class="field">
+          <label for="distRange"><span>距離 X（km）</span><output id="distOut">10 km</output></label>
+          <input type="range" id="distRange" min="-1" max="3" step="0.01" value="1" aria-label="距離，對數刻度">
+        </div>
+        <div class="field">
+          <label for="mlRange"><span>區域規模 M<sub>L</sub></span><output id="mlOut">2.00</output></label>
+          <input type="range" id="mlRange" min="1" max="5" step="0.01" value="2" aria-label="區域規模 ML">
+        </div>
+        <div class="result-box">
+          <div class="lab">垂直向地表最大速度 PGV<sub>h</sub></div>
+          <div class="big" id="pgvOut">—</div>
+          <div class="sub" id="pgvSub">—</div>
+        </div>
+        <div class="presets" aria-label="預設情境">
+          <button type="button" data-km="5" data-ml="2.38">2014 高雄氣爆（ML 2.38，5 km）</button>
+          <button type="button" data-km="1" data-ml="2">ML 2.0 @ 1 km</button>
+          <button type="button" data-km="10" data-ml="3">ML 3.0 @ 10 km</button>
+          <button type="button" data-km="100" data-ml="2.67">N3P ML 2.67 @ 100 km</button>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <svg id="pgvChart" viewBox="0 0 700 410" role="img" aria-label="PGV 衰減關係式對數座標圖"></svg>
+        <div class="calc-note">
+          <b>圖表說明：</b>圖中五條虛線由下而上分別代表 M<sub>L</sub> = 1 到 5 的預測線，橘色圓點是目前的輸入位置。<br>
+          <b>使用公式：</b>log₁₀(PGV<sub>h</sub>) = a·log₁₀(X) + c·M<sub>L</sub> + d，其中 a = −1.41、c = 1.16、d = −6.63，PGV<sub>h</sub> 單位為 m/s。原始公式另有 bX 項，但講者投影片未列出 b 的數值，故此處未計入；圖表依投影片參數重繪，僅供課堂學習與估算參考。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="sec" id="quiz">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Quick Check</div>
+      <h2>小測驗：你是法醫地震學家嗎？</h2>
+      <p>六題選擇題，點選答案後會立即顯示解析。試試看能不能全對！</p>
+    </div>
+    <div class="quiz reveal" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ================= REFLECTION ================= -->
+<section class="sec" id="reflection">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Reflection</div>
+      <h2>演講心得</h2>
+    </div>
+    <article class="reflection reveal">
+      <h3>聽見沒有目擊證人的現場</h3>
+      <div class="byline">梁文宗老師「爆炸地震學」專題演講心得 · 地球物理通論 · 彭可安</div>
+
+      <p>十一月十八日的課堂上，中央研究院地球科學研究所的梁文宗老師用一句話開場：「在沒有目擊證人的情況下，運用地震學原理分析地震波形訊號來抽絲剝繭，重建引起地動訊號的意外事件原貌。」我原本以為地震學家研究的是天然地震、板塊運動與斷層，這堂演講讓我第一次認真意識到：同一套波形，也能用來回答「是誰、在哪裡、用多大的能量製造了這次地動」這種近乎偵探工作的問題。</p>
+
+      <p>老師先舉出幾個法醫地震學的實例：一九九八年肯亞美國大使館恐怖攻擊、二○○○年俄羅斯庫爾斯克號核潛艦魚雷室爆炸、二○○○年美國新墨西哥州天然氣管線爆炸，以及二○一七年南韓浦項地熱發電廠開發所觸發的 M5.4 地震。這些事件共通點是當下沒有人目擊，所以地震波形就成了客觀的證據。投影片上的各種圖讓我發現地面振動的來源比我想像的複雜得多，整體特徵要從數字、波相、頻率、距離等等來判斷。</p>
+
+      <p>演講的第二個重點是北韓核試爆。從二○○六年到二○一七年，北韓在豐溪里進行了六次核試，規模從 mb 4.3 一路升到二○一七年九月三日那次 mb 6.3。老師示範了如何用幾個角度區分核試爆與天然地震：核爆的 mb 與 Ms 不成比例、Pg/Lg 頻譜比偏高、震源深度很淺，且震源機制具有明顯的爆炸分量。最讓我印象深刻的是那次事件的震源類型反演：總地震矩對應 Mw 5.2，其中爆炸分量約占百分之四十二（Mw 4.95）。原本只是一個新聞畫面裡的「北韓試爆」標題，在投影片上變成了可以量化、可以檢驗的數字。</p>
+
+      <p>我也第一次認識 Pg/Lg 頻譜比法的操作細節：先選定 Pg 與 Lg 的時窗，將小時間窗以百分之五十重疊計算頻譜、疊加後再取平均，還要考慮不同距離下噪訊的影響。老師也展示了二○一七年核試產生的二十秒表面雷利波：在距離相近的測站之間，振幅衰減竟然有明顯的空間差異，九百到一千一百公里附近甚至出現較大的振幅，原因是日本海下方地下構造的不均質性造成了聚焦與散焦。地下構造並不是均勻的層狀模型。</p>
+
+      <div class="pull">每一個「最大地動速度」的數字背後，都是一連串嚴謹的處理、檢驗與選擇。</div>
+
+      <p>下半場的 TAIGER 炸測實驗，則是把實驗室搬到台灣本島的壯舉。二○○六到二○○九年的台灣大地動力學國際合作研究計畫，在二○○八年進行陸地炸測、二○○九年進行海陸聯測，總共施放了十次炸藥，炸藥量從五百公斤到三千公斤。要在野外鑽井埋設炸藥、覆蓋角礫石、布置檢波器與 Texan 記錄器，光是想像就覺得辛苦。資料處理的步驟更讓我大開眼界：必須先依 Z(ω) = S(ω)E(ω)a(ω)I(ω) = u(ω)I(ω) 的關係，把原始計數值去除儀器響應、轉成真實的地面速度；再用時頻圖檢查不同距離下的頻率變化；以訊噪比挑選可用的訊號；用主頻高斯濾波取出特定頻段的能量；最後由封包線上的訊號峰值與噪聲峰值計算 SNR。原來一個「最大地動速度」的數字，背後是一連串嚴謹的處理與檢驗。</p>
+
+      <p>梁老師的團隊利用 TAIGER 岩盤測站資料，建立了首個適用於近地表爆炸事件的 PGV 衰減關係式：log(PGV<sub>h</sub>) = a log(X) + bX + cM<sub>L</sub> + d，反演得到 a = −1.41、c = 1.16、d = −6.63。從預測值與觀測值的散點圖以及殘差分布來看，模型配適得不錯。但老師沒有只談成功，也誠實指出限制：西部平原地區的 PGV 衰減特性和岩盤測站明顯不同，平原區的衰減方程式仍待建立；十次炸測的炸藥量與觀測到的 ML 並非簡單成正比，代表每次爆破的爆炸效率不同，可能和地質條件、耦合效果與實際引爆的炸藥量有關。這種「把不確定性講清楚」的態度，是我覺得最值得學習的地方。</p>
+
+      <p>這套公式後來被用在二○一四年七月三十一日的高雄氣爆事件。透過比對不同測站記錄到的震動與衰減曲線，團隊推估出這次氣爆的區域規模約為 ML = 2.38。看到這裡我有些震撼：原本只是一個課堂上的經驗公式，竟然能回頭回答真實災害事件的規模問題，也讓我感受到地球物理研究和社會安全之間的距離其實並不遠。</p>
+
+      <p>這堂演講給我最大的收穫，是重新理解「資料」的重量。以前寫實驗報告時，我常急著把數字代入公式、畫出圖表，卻忽略了資料是怎麼被處理乾淨的：儀器響應有沒有去掉？訊號窗選得對不對？在遠距離與高頻下，噪訊會不會蓋過真實訊號？梁老師用一張張波形圖告訴我，每一個細節都可能影響最後的結論。另一方面，老師在課堂中示範用 AI 與程式工具整理資料、製作互動網頁，也提醒我：工具可以幫我們節省時間，但真正決定研究品質的，還是對物理原理的理解與對資料的敬畏。這學期我們正在學重力、震測與板塊構造，我期許自己能把這堂課學到的觀測思維帶進期末專題，在處理資料時多問一句「這個訊號真的可信嗎？」，也在呈現成果時把限制與假設說清楚。謝謝梁文宗老師帶來這場精彩的演講。</p>
+
+      <div class="sign">彭可安<small>地球環境暨生物資源學系 · 地球物理通論 · 2026</small></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= REFS ================= -->
+<section class="sec" id="refs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">References</div>
+      <h2>參考資料</h2>
+    </div>
+    <div class="refs reveal">
+      <div class="ref"><b>演講投影片</b>梁文宗（2026-11-18）。《爆炸地震學：近地表爆炸事件之地面最大速度（PGV）衰減關係研究》。臺北市立大學地球物理通論專題演講。</div>
+      <div class="ref"><b>演講錄影</b>中研院地科所梁文宗老師演講（2026-11-18）。ee-class 易課平台，<a href="https://youtu.be/EPydk3P_k78" target="_blank" rel="noopener">https://youtu.be/EPydk3P_k78</a></div>
+      <div class="ref"><b>演講中引用之文獻</b>Bath (1979); Joyner &amp; Boore (1981); Campbell (1981); Hudson et al. (1989); Taylor (1996); Liu &amp; Tsai (2005); Kim et al. (2007); Zhao et al. (2010); Wang et al. (2011); Huang et al. (2013); Furumura et al. (2014); Witek et al. (2014); Nayak &amp; Dreger (2015); Kim (2017)。</div>
+      <div class="ref"><b>資料來源說明</b>核試次數圖表依 NTI / CNS（2017 更新）重繪；波形與圖形之數值皆整理自講者投影片，網頁中之示意圖為自行重繪，非原始研究圖件。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>爆炸地震學｜梁文宗老師演講紀錄與心得</b><br>
+    地球物理通論 · 作業 9 · 2026-11-18 專題演講 · 紀錄者：彭可安<br>
+    本網頁為課堂學習整理，內容僅供教學與個人學習參考，不代表講者或研究機構之官方立場。
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到頂端">↑</button>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- progress + toTop + nav highlight ---------- */
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.topnav a.nl'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    progress.style.width = (p * 100) + '%';
+    if ((h.scrollTop || document.body.scrollTop) > 500) { toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+    var pos = (h.scrollTop || document.body.scrollTop) + 140;
+    var current = null;
+    sections.forEach(function(s){ if (s && s.offsetTop <= pos) current = s; });
+    navLinks.forEach(function(a){
+      var target = document.querySelector(a.getAttribute('href'));
+      a.classList.toggle('active', current !== null && target === current);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- animate CTBTO bars ---------- */
+  var bars = Array.prototype.slice.call(document.querySelectorAll('.bar-fill'));
+  function fillBars(){
+    var max = 1054;
+    bars.forEach(function(b){
+      var v = parseFloat(b.getAttribute('data-w')) || 0;
+      var w = Math.max(1.5, (v / max) * 100);
+      b.style.width = w + '%';
+    });
+  }
+  var chartEl = document.getElementById('ctbtoChart');
+  if (chartEl && 'IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { fillBars(); io2.disconnect(); } });
+    }, {threshold:0.25});
+    io2.observe(chartEl);
+  } else { fillBars(); }
+
+  /* ---------- PGV calculator ---------- */
+  var A = -1.41, C = 1.16, D = -6.63;
+  var X0 = 0.1, X1 = 1000, Y0 = -9, Y1 = -2; // log10 ranges
+  var PL = 64, PR = 684, PT = 20, PB = 352, CW = PR - PL, CH = PB - PT;
+  var SVGNS = 'http://www.w3.org/2000/svg';
+
+  function log10(x){ return Math.log(x) / Math.LN10; }
+  function pgvOf(x, ml){ return Math.pow(10, A * log10(x) + C * ml + D); }
+  function px(logx){ return PL + (logx - log10(X0)) / (log10(X1) - log10(X0)) * CW; }
+  function py(logy){ return PB - (logy - Y0) / (Y1 - Y0) * CH; }
+
+  var chart = document.getElementById('pgvChart');
+  function el(tag, attrs, text){
+    var e = document.createElementNS(SVGNS, tag);
+    if (attrs) { for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]); } }
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  function buildChart(){
+    if (!chart) return;
+    while (chart.firstChild) chart.removeChild(chart.firstChild);
+
+    // plot background
+    chart.appendChild(el('rect', {x:PL, y:PT, width:CW, height:CH, fill:'#fffdf9', stroke:'#e7e0d6'}));
+
+    // grid + ticks
+    var xTicks = [0.1, 1, 10, 100, 1000];
+    xTicks.forEach(function(v){
+      var x = px(log10(v));
+      chart.appendChild(el('line', {x1:x, y1:PT, x2:x, y2:PB, stroke:'#eee7dc', 'stroke-width':1}));
+      chart.appendChild(el('line', {x1:x, y1:PB, x2:x, y2:PB+5, stroke:'#a8a29e'}));
+      chart.appendChild(el('text', {x:x, y:PB+20, 'text-anchor':'middle', 'font-size':12, fill:'#78716c'}, String(v)));
+    });
+    // minor log ticks x
+    for (var dec = -1; dec <= 2; dec++) {
+      for (var m = 2; m <= 9; m++) {
+        var vx = m * Math.pow(10, dec);
+        var mx = px(log10(vx));
+        chart.appendChild(el('line', {x1:mx, y1:PB, x2:mx, y2:PB+3, stroke:'#c7c0b6'}));
+      }
+    }
+    var yLabels = ['1e-9','1e-8','1e-7','1e-6','1e-5','1e-4','1e-3','1e-2'];
+    for (var ly = Y0; ly <= Y1; ly++) {
+      var y = py(ly);
+      chart.appendChild(el('line', {x1:PL, y1:y, x2:PR, y2:y, stroke:'#eee7dc', 'stroke-width':1}));
+      chart.appendChild(el('line', {x1:PL-5, y1:y, x2:PL, y2:y, stroke:'#a8a29e'}));
+      chart.appendChild(el('text', {x:PL-9, y:y+4, 'text-anchor':'end', 'font-size':11.5, fill:'#78716c'}, yLabels[ly - Y0]));
+      // minor ticks
+      if (ly < Y1) {
+        for (var mm = 2; mm <= 9; mm++) {
+          var yy = py(ly + log10(mm));
+          chart.appendChild(el('line', {x1:PL-3, y1:yy, x2:PL, y2:yy, stroke:'#c7c0b6'}));
+        }
+      }
+    }
+    // axis labels
+    chart.appendChild(el('text', {x:(PL+PR)/2, y:PB+42, 'text-anchor':'middle', 'font-size':13, fill:'#57534e', 'font-weight':600}, '距離 X（km）'));
+    var yl = el('text', {x:16, y:(PT+PB)/2, 'text-anchor':'middle', 'font-size':13, fill:'#57534e', 'font-weight':600, transform:'rotate(-90 16 ' + ((PT+PB)/2) + ')'}, 'PGVh（m/s）');
+    chart.appendChild(yl);
+
+    // ML reference lines
+    var colors = ['#fcd34d','#fbbf24','#fb923c','#ea580c','#b91c1c'];
+    for (var ml = 1; ml <= 5; ml++) {
+      var pts = [];
+      for (var i = 0; i <= 120; i++) {
+        var lx = log10(X0) + (log10(X1) - log10(X0)) * i / 120;
+        var xv = Math.pow(10, lx);
+        var val = pgvOf(xv, ml);
+        var lyv = log10(val);
+        if (lyv >= Y0 && lyv <= Y1) {
+          pts.push(px(lx).toFixed(1) + ',' + py(lyv).toFixed(1));
+        }
+      }
+      if (pts.length > 1) {
+        chart.appendChild(el('polyline', {points:pts.join(' '), fill:'none', stroke:colors[ml-1], 'stroke-width':2.2, 'stroke-dasharray':'7 5', opacity:.95, 'data-ml':ml}));
+      }
+      // label near left end
+      var lx0 = log10(1); // at 1 km
+      var lv0 = log10(pgvOf(1, ml));
+      if (lv0 >= Y0 && lv0 <= Y1) {
+        chart.appendChild(el('text', {x:px(lx0)+6, y:py(lv0)-6, 'font-size':11.5, 'font-weight':700, fill:colors[ml-1]}, 'ML ' + ml));
+      }
+    }
+
+    // dynamic layer
+    var g = el('g', {id:'pgvDynamic'});
+    chart.appendChild(g);
+
+  }
+
+  var distRange = document.getElementById('distRange');
+  var mlRange = document.getElementById('mlRange');
+  var distOut = document.getElementById('distOut');
+  var mlOut = document.getElementById('mlOut');
+  var pgvOut = document.getElementById('pgvOut');
+  var pgvSub = document.getElementById('pgvSub');
+
+  function fmtSci(v){
+    if (!isFinite(v)) return '—';
+    return v.toExponential(2).replace('e+', ' × 10^').replace('e-', ' × 10^−');
+  }
+  function fmtSciHtml(v){
+    if (!isFinite(v)) return '—';
+    var s = v.toExponential(2);
+    var parts = s.split('e');
+    var exp = parts[1].replace('+','');
+    return parts[0] + ' × 10<sup>' + exp.replace('-', '−') + '</sup>';
+  }
+
+  function update(){
+    if (!distRange || !mlRange) return;
+    var km = Math.pow(10, parseFloat(distRange.value));
+    var ml = parseFloat(mlRange.value);
+    var pgv = pgvOf(km, ml);
+
+    distOut.textContent = (km >= 100 ? km.toFixed(0) : km >= 1 ? km.toFixed(1) : km.toFixed(2)) + ' km';
+    mlOut.textContent = ml.toFixed(2);
+    pgvOut.innerHTML = fmtSciHtml(pgv) + ' m/s';
+    pgvSub.innerHTML = '= ' + fmtSciHtml(pgv * 100) + ' cm/s　|　log₁₀(PGV<sub>h</sub>) = ' + log10(pgv).toFixed(2);
+
+    // dynamic point on chart
+    var g = document.getElementById('pgvDynamic');
+    if (g) {
+      while (g.firstChild) g.removeChild(g.firstChild);
+      var lx = log10(km), lyv = log10(pgv);
+      if (lyv >= Y0 && lyv <= Y1) {
+        var x = px(lx), y = py(lyv);
+        g.appendChild(el('line', {x1:x, y1:PB, x2:x, y2:y, stroke:'#1c1917', 'stroke-width':1, 'stroke-dasharray':'3 4', opacity:.5}));
+        g.appendChild(el('line', {x1:PL, y1:y, x2:x, y2:y, stroke:'#1c1917', 'stroke-width':1, 'stroke-dasharray':'3 4', opacity:.5}));
+        g.appendChild(el('circle', {cx:x, cy:y, r:11, fill:'rgba(232,89,12,.18)'}));
+        g.appendChild(el('circle', {cx:x, cy:y, r:6, fill:'#e8590c', stroke:'#fff', 'stroke-width':2.5}));
+        var tx = Math.min(x + 12, PR - 150);
+        var ty = Math.max(y - 12, PT + 16);
+        g.appendChild(el('rect', {x:tx-6, y:ty-15, width:138, height:24, rx:8, fill:'#1c1917', opacity:.9}));
+        g.appendChild(el('text', {x:tx, y:ty+2, 'font-size':12.5, fill:'#fde68a', 'font-weight':700, 'font-family':'Consolas, monospace'}, 'PGV ' + pgv.toExponential(2) + ' m/s'));
+      } else {
+        // off-scale indicator
+        g.appendChild(el('text', {x:PR-10, y:PT+22, 'text-anchor':'end', 'font-size':12, fill:'#b91c1c'}, 'PGV 超出圖表範圍（' + pgv.toExponential(2) + ' m/s）'));
+      }
+    }
+  }
+
+  buildChart();
+  update();
+  if (distRange) distRange.addEventListener('input', update);
+  if (mlRange) mlRange.addEventListener('input', update);
+  Array.prototype.slice.call(document.querySelectorAll('.presets button')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var km = parseFloat(b.getAttribute('data-km'));
+      var ml = parseFloat(b.getAttribute('data-ml'));
+      distRange.value = log10(km);
+      mlRange.value = ml;
+      update();
+    });
+  });
+
+  /* ---------- quiz ---------- */
+  var QUIZ = [
+    {
+      q: '「法醫地震學」最主要的工作是什麼？',
+      opts: [
+        '分析地震波形訊號，重建沒有目擊證人的意外事件原貌',
+        '研究地震儀器的內部構造與故障原因',
+        '預測未來一個月內地震發生的確切時間',
+        '設計能夠承受爆炸的建築結構'
+      ],
+      ans: 0,
+      why: '法醫地震學是在沒有目擊證人的情況下，運用地震學原理分析地震波形訊號，抽絲剝繭重建引起地動訊號的意外事件原貌。'
+    },
+    {
+      q: '下列哪一項最能作為「核試爆」與「天然地震」的區分依據？',
+      opts: [
+        '核試爆的規模一定大於所有天然地震',
+        '核試爆通常震源較淺、Pg/Lg 頻譜比較高，且震源機制具有明顯的爆炸分量',
+        '天然地震的波形完全沒有 P 波',
+        '核試爆只會產生表面波，不會產生體波'
+      ],
+      ans: 1,
+      why: '講者介紹了 mb–Ms 關係、Pg/Lg 頻譜比、震源深度、震源機制反演等方法；核爆通常很淺、Pg/Lg 比偏高，並具有顯著的等向（爆炸）分量。規模大小本身並不是可靠的判準。'
+    },
+    {
+      q: '2017 年 9 月 3 日北韓核試的震源反演結果中，爆炸分量約占總地震矩的多少？',
+      opts: ['約 5%', '約 24%', '約 42%', '約 95%'],
+      ans: 2,
+      why: '反演結果顯示爆炸分量為 3.36 × 10²³ dyne·cm（Mw 4.95），約占總地震矩 7.94 × 10²³ dyne·cm（Mw 5.2）的 42%；另外 CLVD 約 24%、DC 約 34%。'
+    },
+    {
+      q: 'TAIGER 計畫建立 PGV 衰減關係式時，主要的資料來源是什麼？',
+      opts: [
+        '全球衛星影像與 GPS 位移資料',
+        '南極冰芯與深海沉積物樣本',
+        '計畫期間陸地炸測與岩盤測站記錄到的地震波形',
+        '氣象局每日的天氣觀測資料'
+      ],
+      ans: 2,
+      why: 'TAIGER 計畫在 2008 年進行陸地炸測，利用布置於岩盤測站的檢波器與 Texan 記錄器取得波形，經過去除儀器響應、濾波與 SNR 檢驗後，才建立 PGV 衰減關係式。'
+    },
+    {
+      q: '根據講者建立的衰減關係式，2014 年高雄氣爆事件推估的區域規模約為多少？',
+      opts: ['ML = 1.20', 'ML = 2.38', 'ML = 4.50', 'ML = 6.30'],
+      ans: 1,
+      why: '把高雄氣爆各測站的峰值地面速度疊在 ML = 2 與 ML = 3 的參考線之間，推估其區域規模約為 ML = 2.38。'
+    },
+    {
+      q: '2017 年北韓核試產生的 20 秒雷利波，在 900–1100 公里附近出現較大振幅，講者認為主要原因是什麼？',
+      opts: [
+        '測站儀器故障，產生異常大的讀數',
+        '日本海下方地下構造不均質，造成波的聚焦與散焦',
+        '該距離的測站恰好都位於火山口正上方',
+        '雷利波在該距離會自動轉換成 P 波'
+      ],
+      ans: 1,
+      why: '講者指出，高速異常區會使波散焦、低速異常區會使波聚焦；日本海下方地下構造的不均質性，使 2017 年北韓核試的雷利波在相近距離下呈現明顯的振幅空間差異。'
+    }
+  ];
+
+  var quizBox = document.getElementById('quizBox');
+  var answered = 0, correctCount = 0;
+  var LABELS = ['A','B','C','D'];
+
+  function renderQuiz(){
+    if (!quizBox) return;
+    quizBox.innerHTML = '';
+    answered = 0; correctCount = 0;
+
+    QUIZ.forEach(function(item, qi){
+      var wrap = document.createElement('div');
+      wrap.className = 'q';
+
+      var qt = document.createElement('div');
+      qt.className = 'qt';
+      qt.innerHTML = '<span class="qn">' + (qi + 1) + '</span><span>' + item.q + '</span>';
+      wrap.appendChild(qt);
+
+      var opts = document.createElement('div');
+      opts.className = 'opts';
+
+      var fb = document.createElement('div');
+      fb.className = 'fb';
+
+      item.opts.forEach(function(text, oi){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        b.innerHTML = '<span class="ol">' + LABELS[oi] + '</span><span>' + text + '</span>';
+        b.addEventListener('click', function(){
+          var all = opts.querySelectorAll('.opt');
+          Array.prototype.forEach.call(all, function(x){ x.disabled = true; });
+          answered++;
+          if (oi === item.ans) {
+            b.classList.add('correct');
+            correctCount++;
+            fb.className = 'fb ok show';
+            fb.textContent = '✓ 答對了！' + item.why;
+          } else {
+            b.classList.add('wrong');
+            all[item.ans].classList.add('correct');
+            fb.className = 'fb no show';
+            fb.textContent = '✗ 再想想看。正確答案是 ' + LABELS[item.ans] + '。' + item.why;
+          }
+          updateScore();
+        });
+        opts.appendChild(b);
+      });
+
+      wrap.appendChild(opts);
+      wrap.appendChild(fb);
+      quizBox.appendChild(wrap);
+    });
+
+    var foot = document.createElement('div');
+    foot.className = 'quiz-foot';
+    foot.innerHTML = '<div class="score">已作答 <span id="qAns">0</span> / ' + QUIZ.length + ' 題　·　答對 <span id="qOk">0</span> 題</div><button type="button" class="btn" id="quizReset">重新作答</button>';
+    quizBox.appendChild(foot);
+    document.getElementById('quizReset').addEventListener('click', function(){
+      renderQuiz();
+      quizBox.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
+  function updateScore(){
+    var a = document.getElementById('qAns'), o = document.getElementById('qOk');
+    if (a) a.textContent = answered;
+    if (o) o.textContent = correctCount;
+  }
+  renderQuiz();
+
+})();
+</script>
+</body>
+</html>
